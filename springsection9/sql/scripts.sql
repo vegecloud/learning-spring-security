@@ -186,7 +186,11 @@ CREATE TABLE authorities (
     CONSTRAINT authorities_ibfk_1 FOREIGN KEY (customer_id) REFERENCES customer (customer_id)
 );
 
-INSERT INTO authorities (`customer_id`, `name`) VALUES (1, 'VIEWACCOUNT');
+INSERT INTO `authorities` (`customer_id`, `name`) VALUES (1, 'VIEWACCOUNT');
 INSERT INTO `authorities` (`customer_id`, `name`) VALUES (1, 'VIEWCARDS');
 INSERT INTO `authorities` (`customer_id`, `name`) VALUES (1, 'VIEWLOANS');
 INSERT INTO `authorities` (`customer_id`, `name`) VALUES (1, 'VIEWBALANCE');
+
+-- REPLACE WITH ROLES:
+
+INSERT INTO authorities VALUES (1, 1, 'ROLE_USER'), (2, 1, 'ROLE_ADMIN');
