@@ -2,7 +2,9 @@ package com.vegecloud.eazybank.config;
 
 import com.vegecloud.eazybank.exceptionhandler.CustomAccessDeniedHandler;
 import com.vegecloud.eazybank.exceptionhandler.CustomBasicAuthenticationEntryPoint;
+import com.vegecloud.eazybank.filter.AuthoritiesLoggingAfterFilter;
 import com.vegecloud.eazybank.filter.CsrfCookieFilter;
+import com.vegecloud.eazybank.filter.RequestValidationBeforeFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -65,6 +67,8 @@ public class ProjectSecurityConfig {
                 .ignoringRequestMatchers("/contact", "/register") // ignore Csrf protection for these api
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())) // allows client-side to read the CSRF token from the header
             .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
+            .addFilterBefore(new RequestValidationBeforeFilter(), BasicAuthenticationFilter.class)
+            .addFilterAfter(new AuthoritiesLoggingAfterFilter(), BasicAuthenticationFilter.class)
             .authorizeHttpRequests(requests -> requests
 //                .requestMatchers("/myAccount").hasAuthority("VIEWACCOUNT")
 //                .requestMatchers("/myBalance").hasAnyAuthority("VIEWBALANCE", "VIEWACCOUNT")
